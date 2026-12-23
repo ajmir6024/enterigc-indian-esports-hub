@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnterIGC — Enter The Indian Gaming Community | Esports High Performance Hub</title>
+  <meta name="description" content="Enter The Indian Gaming Community. Complete guide to BGMI, Free Fire MAX, Clash of Clans, CODM, VALORANT, CS2 — tournaments, entry-level scrims, training, registration, earnings, direct game launch & playtime tracking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/community.css" />
+</head>
+<body>
+  <div class="india-stripe" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="EnterIGC Home">
+        <div class="brand-mark india">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L22 20H16.8L12 10.8L7.2 20H2L12 2Z" fill="currentColor" />
+            <path d="M12 14.5L15 20H9L12 14.5Z" fill="currentColor" opacity="0.6" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span>EnterIGC</span>
+          <span>INDIAN GAMING COMMUNITY</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#games">Game Hub</a>
+        <a href="#guide">Esports Guide</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#sessions">Scrims</a>
+        <a href="#leaderboard">Rankings</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="navAuthBtn">Sign In</button>
+        <a href="/portal" class="btn btn-primary btn-sm hidden" id="navPortalBtn">Open Portal</a>
+        <a href="#apply" class="btn btn-primary btn-sm" id="navApplyBtn">Join Squad</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-tag-india">
+            <span class="pulse-dot"></span>
+            <span>ENTER THE INDIAN GAMING COMMUNITY · MOBILE + PC ESPORTS</span>
+          </div>
+          <h1>
+            From <span class="accent">T3 Scrims</span><br />
+            To <span class="accent">Pro Stage.</span>
+          </h1>
+          <p class="hero-lead">
+            Your complete launchpad into Indian &amp; global esports. Master <strong>BGMI, Free Fire MAX, Clash of Clans, CODM, VALORANT &amp; CS2</strong> — learn how to register, enter daily scrims, qualify for official tournaments, train like a pro, understand real earnings, launch games directly, and track every hour played in MongoDB.
+          </p>
+          <div class="hero-cta">
+            <a href="#games" class="btn btn-primary btn-lg">Launch Game Hub</a>
+            <a href="#guide" class="btn btn-secondary btn-lg">Full Esports Guide</a>
+            <button type="button" class="btn btn-ghost btn-lg" id="heroDemoBtn">Time Tracker Portal →</button>
+          </div>
+          <div class="hero-games">
+            <span class="hero-games-label">Featured:</span>
+            <span class="game-chip">BGMI</span>
+            <span class="game-chip">Free Fire MAX</span>
+            <span class="game-chip">Clash of Clans</span>
+            <span class="game-chip">CODM</span>
+            <span class="game-chip">VALORANT</span>
+            <span class="game-chip">CS2</span>
+            <span class="game-chip">LoL · Dota 2 · RL</span>
+          </div>
+        </div>
+
+        <!-- Live Telemetry Preview -->
+        <aside class="telemetry-card" aria-label="Athlete Performance & Playtime Telemetry">
+          <div class="telemetry-head">
+            <span class="telemetry-title">Live Player &amp; Study Telemetry</span>
+            <span class="badge badge-volt">MongoDB Synced</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="heroRadarCanvas" width="320" height="270"></canvas>
+          </div>
+          <div class="telemetry-metrics">
+            <div class="metric-box">
+              <div class="val volt" id="heroCommunityHours">--</div>
+              <div class="lbl">Community Hrs</div>
+            </div>
+            <div class="metric-box">
+              <div class="val cyan">10</div>
+              <div class="lbl">Game Guides</div>
+            </div>
+            <div class="metric-box">
+              <div class="val">T3→T1</div>
+              <div class="lbl">Scrim Ladder</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Live Program Stats Strip -->
+    <section class="stats-strip" aria-label="Community Metrics">
+      <div class="container stats-strip-grid">
+        <div class="strip-item">
+          <div class="strip-num" id="statAthletes">125<span>+</span></div>
+          <div class="strip-label">Registered Indian Gamers</div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-num" id="statGames">10</div>
+          <div class="strip-label">Mobile &amp; PC Game Hubs</div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-num" id="statHours">132<span>h</span></div>
+          <div class="strip-label">Training &amp; Industry Syllabus</div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-num" id="statSessions">6</div>
+          <div class="strip-label">Live Scrims &amp; Workshops</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME HUB: Direct Launch Links + Playtime Tracking + Complete Per-Game Guides -->
+    <section class="section" id="games">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Mobile-First + All Trending PC Titles</span>
+            <h2>Game Hub &amp; Direct Launcher</h2>
+          </div>
+          <p>
+            Click <strong>Launch &amp; Track</strong> to open the game’s official link and start a live background stopwatch saved to MongoDB. Click <strong>Full Guide</strong> for qualification steps, scrim rules, training drills, registration docs, and INR earning paths.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="tabs" id="gamePlatformTabs" role="tablist" aria-label="Filter Games by Platform">
+            <button type="button" class="tab-btn active" data-platform="All">All Games (10)</button>
+            <button type="button" class="tab-btn" data-platform="Mobile">Mobile Esports</button>
+            <button type="button" class="tab-btn" data-platform="PC">PC Esports</button>
+          </div>
+          <input type="search" id="gameSearch" class="search-input" placeholder="Search BGMI, Free Fire, COC, Valo, CS2..." aria-label="Search games" />
+        </div>
+
+        <div class="games-grid" id="gamesGrid">
+          <div class="empty-state">Loading Indian &amp; global esports titles from MongoDB...</div>
+        </div>
+
+        <!-- Community Tracked Time Strip -->
+        <div class="portal-card" style="margin-top:28px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h3 style="font-size:19px;">Community Tracked Practice Hours</h3>
+              <p style="font-size:13px;color:var(--text-secondary);">Live aggregate playtime logged by EnterIGC players via the direct game launcher &amp; portal.</p>
+            </div>
+            <a href="/portal" class="btn btn-secondary btn-sm">View My Time Analytics →</a>
+          </div>
+          <div class="community-time-grid" id="communityTimeGrid">
+            <div class="time-pill-card"><div class="hrs">--</div><div class="gname">Loading...</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLETE INTERACTIVE GUIDE TO ESPORTS -->
+    <section class="section section-alt" id="guide">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Step-By-Step Blueprint</span>
+            <h2>Complete Guide To Indian Esports</h2>
+          </div>
+          <p>
+            Everything a new mobile or PC player needs to know — no confusion, no gatekeeping, zero scam traps.
+          </p>
+        </div>
+
+        <div class="guide-tabs" role="tablist" aria-label="Esports Guide Topics">
+          <button type="button" class="guide-tab active" data-guide="qualify">1. Qualify Tournaments</button>
+          <button type="button" class="guide-tab" data-guide="scrims">2. Entry-Level Scrims</button>
+          <button type="button" class="guide-tab" data-guide="train">3. How To Train</button>
+          <button type="button" class="guide-tab" data-guide="earn">4. How Players Earn (₹)</button>
+          <button type="button" class="guide-tab" data-guide="register">5. How To Register</button>
+        </div>
+
+        <!-- Panel 1: Qualify Tournaments -->
+        <div class="guide-panel" id="guide-qualify">
+          <div class="guide-grid-2">
+            <div>
+              <h3 style="font-size:26px;margin-bottom:10px;">How To Qualify For Official Tournaments</h3>
+              <p style="color:var(--text-secondary);margin-bottom:18px;">
+                Almost every major Indian &amp; global event (BGIS, FFWS, COC Golden Ticket, CODM Stages, VALORANT Premier, RLCS) starts with an <strong>Open Qualifier</strong> — anyone with a locked squad and clean ID can climb the ladder.
+              </p>
+              <div class="roadmap-list">
+                <div class="roadmap-step">
+                  <div class="roadmap-num">1</div>
+                  <div>
+                    <h5>Build a Consistent Squad &amp; Lock Roles</h5>
+                    <p>Don’t play randoms. Lock 4 players (BGMI/FF) or 5 players (COC/CODM/Valo/CS2) with clear IGL, Entry, Support, and Scout roles.</p>
+                    <span class="roadmap-dur">Weeks 1–4 · Play 25+ scrims together</span>
+                  </div>
+                </div>
+                <div class="roadmap-step">
+                  <div class="roadmap-num">2</div>
+                  <div>
+                    <h5>Pass In-Game / Open Qualifier Stage</h5>
+                    <p>BGMI uses your top 10 of 15 classic squad matches; VALORANT uses Premier wins; COC uses 5v5 Friendly War Swiss brackets; CODM uses Stage 1 &amp; 2 ranked wins.</p>
+                    <span class="roadmap-dur">1–2 Weeks · Free official entry</span>
+                  </div>
+                </div>
+                <div class="roadmap-step">
+                  <div class="roadmap-num">3</div>
+                  <div>
+                    <h5>Online Bracket Rounds &amp; Wildcards</h5>
+                    <p>Here placement consistency beats mindless hot-dropping. Protect your teammates, track zone shifts, and review every single lobby loss.</p>
+                    <span class="roadmap-dur">3–5 Weeks · Lobby cuts</span>
+                  </div>
+                </div>
+                <div class="roadmap-step">
+                  <div class="roadmap-num">4</div>
+                  <div>
+                    <h5>Semifinals, Bootcamp &amp; LAN Grand Finals</h5>
+                    <p>Top teams get scouted by orgs, invited to studio broadcasts, and compete on stage with referee device checks and live prize payouts.</p>
+                    <span class="roadmap-dur">Finals Weekend · Live Broadcast</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div class="guide-box">
+                <h4>Key Mobile Eligibility Rules</h4>
+                <ul class="outcomes-list">
+                  <li><strong>Age:</strong> Usually 16+ (with parental consent for 16–17) or 18+ for international CODM Stage 4+. RLCS allows 13+.</li>
+                  <li><strong>Device Rule:</strong> Phones only for BGMI, Free Fire, CODM! Emulators, iPads/tablets (in phone events), triggers, and GFX tools cause instant bans.</li>
+                  <li><strong>Account Safety:</strong> Never share, buy, or borrow accounts — Krafton, Garena, Supercell &amp; Riot audit ownership before payouts.</li>
+                </ul>
+              </div>
+              <div class="guide-box">
+                <h4>Where To Track Official Indian Events</h4>
+                <ul class="outcomes-list">
+                  <li><strong>BGMI:</strong> esports.battlegroundsmobileindia.com</li>
+                  <li><strong>Free Fire MAX:</strong> In-game Esports Tab &amp; ffesports.garena.com</li>
+                  <li><strong>Clash of Clans:</strong> esports.clashofclans.com &amp; Challengermode</li>
+                  <li><strong>VALORANT / CS2:</strong> VALORANT Premier, VLR.gg, FACEIT, Skyesports, Nodwin</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Entry-Level Scrims -->
+        <div class="guide-panel hidden" id="guide-scrims">
+          <div class="guide-grid-2">
+            <div>
+              <h3 style="font-size:26px;margin-bottom:10px;">How Entry-Level Scrims Actually Happen</h3>
+              <p style="color:var(--text-secondary);margin-bottom:18px;">
+                Scrims are organized practice lobbies against other real squads — this is where 90% of Indian mobile teams get discovered before official qualifiers.
+              </p>
+              <div class="guide-grid-3" style="grid-template-columns:1fr;gap:12px;">
+                <div class="guide-box">
+                  <h4>1. Tier-3 (T3) — Open Beginner Scrims</h4>
+                  <p>Free daily Discord &amp; WhatsApp lobbies. First-come slot booking (typically 12 PM – 4 PM IST). Great for practicing comms, drop fights, and room discipline.</p>
+                </div>
+                <div class="guide-box">
+                  <h4>2. Tier-2 (T2) — Verified Underdog Scrims</h4>
+                  <p>Unlocked after placing top-3 consistently in T3 lobbies or qualifying via mini weekly cups. Teams defend fixed drop spots and play serious endgame zones.</p>
+                </div>
+                <div class="guide-box">
+                  <h4>3. Tier-1 (T1) — Pro &amp; Org Lobbies</h4>
+                  <p>Invite-only lobbies featuring signed Indian orgs, coached rosters, live shoutcasters, and scrim managers tracking multi-week consistency tables.</p>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div class="guide-box">
+                <h4>Daily Scrim Flow (BGMI / Free Fire / CODM)</h4>
+                <ol style="padding-left:18px;color:var(--text-secondary);font-size:13.5px;display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+                  <li><strong>Slot Booking:</strong> Captain posts Team Name + 4 IGNs/UIDs + Discord tags inside the registration channel.</li>
+                  <li><strong>Room ID &amp; Password:</strong> Drops 10–15 min before match start. Join ONLY your assigned slot number (wrong slot = kick).</li>
+                  <li><strong>Drop-Spot Etiquette:</strong> T2/T3 maps often assign priority drops. Early vehicle fights are fine; intentional stream-sniping = permaban.</li>
+                  <li><strong>Match Proof:</strong> Take a clear end-screen screenshot showing kills &amp; placement. Upload within 10 minutes for leaderboard points.</li>
+                </ol>
+              </div>
+              <div class="guide-box">
+                <h4>Standard BR Point Table (BGMI 10-Point System)</h4>
+                <div class="points-strip">
+                  <div class="pt-pill"><strong>10 pts</strong>#1 Winner</div>
+                  <div class="pt-pill"><strong>6 pts</strong>#2 Place</div>
+                  <div class="pt-pill"><strong>5 pts</strong>#3 Place</div>
+                  <div class="pt-pill"><strong>4 pts</strong>#4 Place</div>
+                  <div class="pt-pill"><strong>3 pts</strong>#5 Place</div>
+                  <div class="pt-pill"><strong>2 pts</strong>#6 Place</div>
+                  <div class="pt-pill"><strong>1 pt</strong>#7–8 Place</div>
+                  <div class="pt-pill"><strong>+1 pt</strong>Per Finish</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="safety-banner">
+            <strong>Scam Alert (Protect Your Squad):</strong> Official publishers NEVER charge massive “VIP trial fees” to random WhatsApp admins. Stick to free T3 scrims, verified Discord servers, or reputable organizers (Krafton, Skyesports, Nodwin, Challengermode, Battlefy, FACEIT).
+          </div>
+        </div>
+
+        <!-- Panel 3: How To Train -->
+        <div class="guide-panel hidden" id="guide-train">
+          <h3 style="font-size:26px;margin-bottom:10px;">How To Train Like A High-Performance Athlete</h3>
+          <p style="color:var(--text-secondary);margin-bottom:22px;">
+            Playing 10 mindless ranked hours ruins mechanics and causes burnout. Structured 3–4 hour blocks beat grinding every time.
+          </p>
+          <div class="guide-grid-3">
+            <div class="guide-box">
+              <span class="badge badge-amber" style="margin-bottom:10px;">Mobile BR &amp; FPS</span>
+              <h4>BGMI / Free Fire / CODM</h4>
+              <ul class="outcomes-list">
+                <li><strong>30 min Warm-Up:</strong> Recoil spray transfer (40m/75m), jiggle hip-fire, gloo-wall crouch drills.</li>
+                <li><strong>30 min Close-Range:</strong> TDM / Clash Squad focusing on cover peaks &amp; head-level aim.</li>
+                <li><strong>2–3 hrs Scrims:</strong> Track zone shifts, vehicle safety, &amp; utility timings.</li>
+                <li><strong>Device Setup:</strong> 90/120 FPS, cooling fan, wired earphones, 4-finger claw / gyro.</li>
+              </ul>
+            </div>
+            <div class="guide-box">
+              <span class="badge badge-cyan" style="margin-bottom:10px;">Strategy &amp; MOBA</span>
+              <h4>COC / UNITE / LoL / Dota 2</h4>
+              <ul class="outcomes-list">
+                <li><strong>Daily Execution:</strong> All 8 Legend attacks in COC with written funnel + spell plans.</li>
+                <li><strong>Base / Draft Study:</strong> Test anti-3-star bases &amp; pick/ban counters with teammates.</li>
+                <li><strong>Replay Review:</strong> Track missed hero abilities, CS/min, and objective spawn timers.</li>
+                <li><strong>Student-Friendly:</strong> Only 1.5–2.5 focused hours needed daily to climb fast.</li>
+              </ul>
+            </div>
+            <div class="guide-box">
+              <span class="badge badge-volt" style="margin-bottom:10px;">PC Tactical Shooters</span>
+              <h4>VALORANT / CS2 / RL</h4>
+              <ul class="outcomes-list">
+                <li><strong>25 min Aim Trainer:</strong> Aimlabs / Kovaak’s / aim_botz for static &amp; micro-flick precision.</li>
+                <li><strong>20 min DM / Utility:</strong> Crosshair placement &amp; smoke/flash lineups on Mumbai/SG servers.</li>
+                <li><strong>2–3 hrs Team Block:</strong> Full MR12 scrims with structured mid-round callouts.</li>
+                <li><strong>Health Rule:</strong> 5-min wrist stretches every hour + 7.5 hrs sleep for peak reaction time.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: How Players Earn Money + Interactive INR Calculator -->
+        <div class="guide-panel hidden" id="guide-earn">
+          <div class="guide-grid-2">
+            <div>
+              <h3 style="font-size:26px;margin-bottom:10px;">How Esports Players &amp; Professionals Earn (₹)</h3>
+              <p style="color:var(--text-secondary);margin-bottom:18px;">
+                Smart Indian esports professionals diversify income — relying only on prize money is risky. Here are the 4 real revenue engines:
+              </p>
+              <div class="roadmap-list">
+                <div class="roadmap-step">
+                  <div class="roadmap-num">₹</div>
+                  <div>
+                    <h5>1. Org Salaries &amp; Bootcamp Stipends</h5>
+                    <p>T2 squads often earn ₹15k–₹60k/mo; top T1 BGMI/VALO pros earn ₹1L–₹8L+/mo (plus bootcamp housing &amp; gear).</p>
+                  </div>
+                </div>
+                <div class="roadmap-step">
+                  <div class="roadmap-num">₹</div>
+                  <div>
+                    <h5>2. Tournament Prize Pools (Split)</h5>
+                    <p>BGIS/BMPS reach ₹1–2 Cr+; global Majors (CS2, COC, CODM, VCT) reach millions of USD. Always check org prize-split % in writing!</p>
+                  </div>
+                </div>
+                <div class="roadmap-step">
+                  <div class="roadmap-num">₹</div>
+                  <div>
+                    <h5>3. Content Creation &amp; Brand Deals</h5>
+                    <p>YouTube Shorts, Instagram Reels, Loco/YouTube live streams, affiliate gear codes, and gaming brand sponsorships often beat salaries long-term.</p>
+                  </div>
+                </div>
+                <div class="roadmap-step">
+                  <div class="roadmap-num">₹</div>
+                  <div>
+                    <h5>4. Non-Playing Esports Careers</h5>
+                    <p>Coaches, analysts, shoutcasters, observers, tournament admins, video editors, and base builders earn stable monthly income without grinding 12 hrs/day.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Earnings Estimator -->
+            <div class="calc-card">
+              <span class="eyebrow">Interactive Tool</span>
+              <h4 style="font-size:22px;margin-bottom:6px;">Esports Income Estimator (INR)</h4>
+              <p style="font-size:13px;color:var(--text-secondary);margin-bottom:18px;">
+                Explore illustrative monthly earning ranges in India based on competitive tier and extra income streams. *(Estimates only — actual earnings vary widely.)*
+              </p>
+              <div class="form-grid" style="grid-template-columns:1fr;">
+                <div class="field">
+                  <label for="calcTier">Competitive Tier</label>
+                  <select id="calcTier">
+                    <option value="t3">Tier-3 (Beginner / Student Squad)</option>
+                    <option value="t2" selected>Tier-2 (Semi-Pro / Verified Underdog)</option>
+                    <option value="t1">Tier-1 (Signed Org / LAN Regular)</option>
+                    <option value="staff">Staff / Creator (Coach, Caster, Editor)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="calcContent">Content / Streaming Level</label>
+                  <select id="calcContent">
+                    <option value="none">No content yet (Play only)</option>
+                    <option value="small" selected>Growing Reels / Shorts (5k–25k followers)</option>
+                    <option value="mid">Active Creator (25k–150k+ audience)</option>
+                    <option value="large">Major Partner (150k+ subscribers)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="calcGameType">Ecosystem Focus</label>
+                  <select id="calcGameType">
+                    <option value="mobile">Mobile Esports (BGMI / Free Fire / COC / CODM)</option>
+                    <option value="pc">PC Esports (VALORANT / CS2 / LoL / Dota 2)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="calc-output">
+                <div>
+                  <div class="calc-label">Est. Monthly Range</div>
+                  <div class="calc-num" id="calcMonthly">₹28k – ₹75k</div>
+                </div>
+                <div>
+                  <div class="calc-label">Est. Annual Range</div>
+                  <div class="calc-num cyan" id="calcAnnual">₹3.3L – ₹9.0L</div>
+                </div>
+              </div>
+              <p style="font-size:12px;color:var(--text-muted);margin-top:12px;" id="calcBreakdown">
+                Tip: Combining T2 play with consistent Shorts/Reels doubles your chances of getting signed by an Indian org.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 5: How To Register Checklist -->
+        <div class="guide-panel hidden" id="guide-register">
+          <div class="guide-grid-2">
+            <div>
+              <h3 style="font-size:26px;margin-bottom:10px;">Official Registration Checklist</h3>
+              <p style="color:var(--text-secondary);margin-bottom:18px;">
+                Tick off every requirement before your team locks in for BGIS, FFWS, COC Qualifiers, CODM Stages, or VALORANT Premier. *(Saved in your browser!)*
+              </p>
+              <div class="roadmap-list" id="regChecklist">
+                <label class="check-item"><input type="checkbox" data-chk="uid" /><span><strong>Clean UID / Riot ID / Steam64 ID:</strong> Zero bans, zero account sharing, meets min level &amp; rank rules.</span></label>
+                <label class="check-item"><input type="checkbox" data-chk="kyc" /><span><strong>Government ID Proof Ready:</strong> Clear Aadhaar / Passport / Driving License for age &amp; payout KYC.</span></label>
+                <label class="check-item"><input type="checkbox" data-chk="consent" /><span><strong>Parental Consent (If 13–17):</strong> Signed guardian approval ready for minors competing in official events.</span></label>
+                <label class="check-item"><input type="checkbox" data-chk="team" /><span><strong>Locked Roster + Substitute:</strong> Confirm all starters + 1 sub, team name, clean non-copyright logo.</span></label>
+                <label class="check-item"><input type="checkbox" data-chk="portal" /><span><strong>Portal &amp; Discord Check-In:</strong> Accounts verified on Krafton / Garena / Supercell / Challengermode / FACEIT.</span></label>
+                <label class="check-item"><input type="checkbox" data-chk="device" /><span><strong>Anti-Cheat &amp; Recording Ready:</strong> Phones updated (no GFX tools/triggers), screen recorder enabled for proof.</span></label>
+                <label class="check-item"><input type="checkbox" data-chk="bank" /><span><strong>UPI / Bank Account (Captain / Payouts):</strong> Agree in writing on prize-pool split % BEFORE Match 1.</span></label>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div class="guide-box">
+                <h4>Top Trusted Registration Portals</h4>
+                <ul class="outcomes-list">
+                  <li><strong>BGMI Official:</strong> esports.battlegroundsmobileindia.com</li>
+                  <li><strong>Free Fire Esports:</strong> ffesports.garena.com</li>
+                  <li><strong>Clash of Clans:</strong> esports.clashofclans.com</li>
+                  <li><strong>Global Brackets:</strong> Challengermode, Battlefy, start.gg, FACEIT</li>
+                  <li><strong>Indian TOs:</strong> Skyesports, Nodwin Gaming, Upthrust Esports</li>
+                </ul>
+              </div>
+              <div class="guide-box">
+                <h4>Sample Discord Slot Registration Format</h4>
+                <pre class="mono" style="background:rgba(0,0,0,0.4);padding:12px;border-radius:6px;font-size:12px;color:var(--volt);overflow-x:auto;margin-top:8px;">TEAM NAME: Mumbai Strikers
+TAG: MSTR
+P1 (IGL): MSTRxAarav | UID: 5123456789
+P2 (Entry): MSTRxRohan | UID: 5123456790
+P3 (Sup): MSTRxKabir  | UID: 5123456791
+P4 (Scout): MSTRxDev  | UID: 5123456792
+SUB: MSTRxVicky       | UID: 5123456793</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum Explorer (Powered by MongoDB) -->
+    <section class="section" id="curriculum">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">High Performance Program</span>
+            <h2>Structured Curriculum &amp; Labs</h2>
+          </div>
+          <p>
+            Level up across Mobile BR mechanics, Scrim Operations, Clash strategy, PC FPS macro, Indian esports earnings, and athlete wellness.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="tabs" id="trackTabs" role="tablist" aria-label="Filter Curriculum Track">
+            <button type="button" class="tab-btn active" data-track="All">All Tracks</button>
+            <button type="button" class="tab-btn" data-track="Competitive Skills">Competitive Skills</button>
+            <button type="button" class="tab-btn" data-track="Esports Industry">Esports Industry</button>
+            <button type="button" class="tab-btn" data-track="Performance Lab">Performance Lab</button>
+          </div>
+          <input type="search" id="moduleSearch" class="search-input" placeholder="Search modules (e.g. BGMI, scrims, earn)..." aria-label="Search modules" />
+        </div>
+
+        <div class="modules-grid" id="modulesGrid">
+          <div class="empty-state">Loading curriculum from MongoDB...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Training Schedule, Scrims & Workshops -->
+    <section class="section section-alt" id="sessions">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Live Indian Scrim Calendar</span>
+            <h2>Upcoming Scrims &amp; Workshops</h2>
+          </div>
+          <p>
+            Reserve your squad’s slot in daily BGMI/Free Fire custom rooms, COC war clinics, industry earnings sessions, and open combines.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="tabs" id="sessionTabs" role="tablist" aria-label="Filter Session Category">
+            <button type="button" class="tab-btn active" data-category="All">All Events</button>
+            <button type="button" class="tab-btn" data-category="Scrim">Scrims</button>
+            <button type="button" class="tab-btn" data-category="VOD Review">VOD Reviews</button>
+            <button type="button" class="tab-btn" data-category="Industry Workshop">Industry</button>
+            <button type="button" class="tab-btn" data-category="Combine Trial">Combines</button>
+          </div>
+        </div>
+
+        <div class="sessions-grid" id="sessionsGrid">
+          <div class="empty-state">Loading upcoming scrims...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leaderboard + Announcements -->
+    <section class="section" id="leaderboard">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Community Telemetry</span>
+            <h2>Leaderboard &amp; Community Wire</h2>
+          </div>
+          <p>
+            Track top mobile &amp; PC athletes inside EnterIGC and read the latest tournament &amp; scam-safety announcements.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <div class="panel-card">
+            <div class="panel-card-head">
+              <h3>Top EnterIGC Athletes</h3>
+              <span class="badge badge-volt">Live Index</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Athlete</th>
+                    <th>Game / Role</th>
+                    <th>Modules</th>
+                    <th>Streak</th>
+                    <th>Score</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboardBody">
+                  <tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:24px;">Loading leaderboard...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-head">
+              <h3>Community Feed</h3>
+              <span class="badge badge-cyan">Live</span>
+            </div>
+            <div class="news-list" id="announcementsList">
+              <div class="news-item"><p>Loading updates...</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coaching Staff -->
+    <section class="section section-alt" id="coaches">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Mentors &amp; Coaches</span>
+            <h2>Learn From Indian &amp; Global Veterans</h2>
+          </div>
+          <p>
+            Direct guidance from BGIS semi-finalist coaches, VCL analysts, tournament ops directors, and sports psychologists.
+          </p>
+        </div>
+
+        <div class="coaches-grid" id="coachesGrid">
+          <div class="empty-state">Loading coaching roster...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admissions / Application Form -->
+    <section class="section" id="apply">
+      <div class="container apply-grid">
+        <div class="apply-info">
+          <span class="eyebrow">Join The Community</span>
+          <h2>Apply For Scrims &amp; Academy Cohort</h2>
+          <p>
+            Step into structured Indian esports development. Submit your game profile below — our coaches review applications directly inside the Coach Console.
+          </p>
+          <div class="apply-steps">
+            <div class="apply-step">
+              <div class="step-num">01</div>
+              <div>
+                <h4>Submit Your Player Profile</h4>
+                <p>BGMI, Free Fire MAX, Clash of Clans, CODM, VALORANT, CS2, or Esports Business/Media.</p>
+              </div>
+            </div>
+            <div class="apply-step">
+              <div class="step-num">02</div>
+              <div>
+                <h4>VOD Screening &amp; T3 Lobby Check</h4>
+                <p>Coaches evaluate comms, game sense, and team mentality — rank alone doesn’t decide everything.</p>
+              </div>
+            </div>
+            <div class="apply-step">
+              <div class="step-num">03</div>
+              <div>
+                <h4>Unlock Portal &amp; Evening Scrim Slots</h4>
+                <p>Track your daily playtime across games, complete syllabus labs, and compete with verified squads.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="applicationForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="appFullName">Full Name *</label>
+                <input type="text" id="appFullName" name="fullName" placeholder="Aarav Patel" required />
+              </div>
+              <div class="field">
+                <label for="appEmail">Email Address *</label>
+                <input type="email" id="appEmail" name="email" placeholder="aarav@example.com" required />
+              </div>
+              <div class="field">
+                <label for="appGamertag">In-Game Name / IGN *</label>
+                <input type="text" id="appGamertag" name="gamertag" placeholder="RUDRA_IGL" required />
+              </div>
+              <div class="field">
+                <label for="appAge">Age *</label>
+                <input type="number" id="appAge" name="age" min="13" max="45" placeholder="18" required />
+              </div>
+              <div class="field">
+                <label for="appGame">Primary Game *</label>
+                <select id="appGame" name="primaryGame" required>
+                  <option value="BGMI">BGMI (Mobile)</option>
+                  <option value="Free Fire MAX">Free Fire MAX (Mobile)</option>
+                  <option value="Clash of Clans">Clash of Clans (Mobile)</option>
+                  <option value="Call of Duty: Mobile">Call of Duty: Mobile</option>
+                  <option value="Pokemon UNITE">Pokémon UNITE</option>
+                  <option value="VALORANT">VALORANT (PC)</option>
+                  <option value="Counter-Strike 2">Counter-Strike 2 (PC)</option>
+                  <option value="League of Legends">League of Legends (PC)</option>
+                  <option value="Dota 2">Dota 2 (PC)</option>
+                  <option value="Rocket League">Rocket League (PC)</option>
+                  <option value="Esports Business / Media">Esports Business / Casting / Ops</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="appRank">Current Rank / Town Hall *</label>
+                <input type="text" id="appRank" name="currentRank" placeholder="Conqueror / Heroic / Legend / Ascendant" required />
+              </div>
+              <div class="field">
+                <label for="appTrack">Program Track *</label>
+                <select id="appTrack" name="trackInterest" required>
+                  <option value="Dual Athlete & Industry Track">Dual Athlete &amp; Industry Track</option>
+                  <option value="Competitive Player Track">Competitive Player Track</option>
+                  <option value="Esports Industry & Management">Esports Industry &amp; Management</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="appHours">Weekly Commitment (hrs)</label>
+                <input type="number" id="appHours" name="weeklyHours" min="2" max="60" value="18" />
+              </div>
+              <div class="field full">
+                <label for="appVod">Gameplay Clip / YouTube / UID (optional)</label>
+                <input type="text" id="appVod" name="vodLink" placeholder="https://youtu.be/... or BGMI UID" />
+              </div>
+              <div class="field full">
+                <label for="appGoals">Your Esports Goals *</label>
+                <textarea id="appGoals" name="goals" placeholder="Tell us about your squad, scrim experience, and goal (BGIS, FFWS, VCL, casting, etc.)..." required></textarea>
+              </div>
+            </div>
+            <div style="margin-top:20px;">
+              <button type="submit" class="btn btn-primary btn-lg btn-block" id="appSubmitBtn">Submit Application</button>
+            </div>
+            <div class="form-msg" id="appFormMsg" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand" style="margin-bottom:14px;">
+            <div class="brand-mark india">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L22 20H16.8L12 10.8L7.2 20H2L12 2Z" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span>EnterIGC</span>
+              <span>INDIAN GAMING COMMUNITY</span>
+            </div>
+          </a>
+          <p style="max-width:310px;">Enter The Indian Gaming Community — bridging mobile &amp; PC players from T3 Discord rooms to professional esports careers.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="#games">Game Hub &amp; Launcher</a>
+          <a href="#guide">Tournament &amp; Scrim Guide</a>
+          <a href="#curriculum">Curriculum Modules</a>
+          <a href="#sessions">Live Scrims</a>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <a href="/portal">Playtime &amp; Skill Portal</a>
+          <a href="#leaderboard">Leaderboard</a>
+          <a href="#apply">Apply Now</a>
+        </div>
+        <div>
+          <h4>Tech Stack</h4>
+          <p>HTML5 · CSS3 · Vanilla JS</p>
+          <p>Node.js · Express.js</p>
+          <p>MongoDB · Mongoose · JWT</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 EnterIGC — Enter The Indian Gaming Community (EHPP).</span>
+        <span>API Status: <span id="apiHealthDot" style="color:var(--volt);">● Online</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close="authModal" aria-label="Close">&times;</button>
+      <h3 id="authModalTitle">EnterIGC Portal Access</h3>
+      <p class="modal-sub">Sign in to sync your tracked game hours, complete modules, and reserve scrim slots.</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-grid" style="grid-template-columns:1fr;">
+          <div class="field">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" required placeholder="aarav.sharma@enterigc.in" />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required placeholder="Enter password" />
+          </div>
+        </div>
+        <div style="margin-top:18px;">
+          <button type="submit" class="btn btn-primary btn-block">Sign In To Portal</button>
+        </div>
+        <div class="form-msg" id="loginMsg"></div>
+
+        <div class="demo-box">
+          <strong>Quick Demo Accounts</strong> — Explore Student, Mobile BGMI Captain &amp; Coach views:
+          <div class="demo-fill-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="fillBgmiDemo">BGMI: RUDRA_IGL</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="fillStudentDemo">VALO: KAIROS</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="fillCoachDemo">Coach / Admin</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <div class="form-grid">
+          <div class="field">
+            <label for="regName">Full Name *</label>
+            <input type="text" id="regName" required placeholder="Rohan Verma" />
+          </div>
+          <div class="field">
+            <label for="regTag">IGN / Gamertag *</label>
+            <input type="text" id="regTag" required placeholder="SHADOW_BGMI" />
+          </div>
+          <div class="field full">
+            <label for="regEmail">Email *</label>
+            <input type="email" id="regEmail" required placeholder="rohan@example.com" />
+          </div>
+          <div class="field">
+            <label for="regPassword">Password (min 6) *</label>
+            <input type="password" id="regPassword" required minlength="6" placeholder="••••••" />
+          </div>
+          <div class="field">
+            <label for="regGame">Primary Game</label>
+            <select id="regGame">
+              <option value="BGMI">BGMI</option>
+              <option value="Free Fire MAX">Free Fire MAX</option>
+              <option value="Clash of Clans">Clash of Clans</option>
+              <option value="Call of Duty: Mobile">Call of Duty: Mobile</option>
+              <option value="Pokemon UNITE">Pokémon UNITE</option>
+              <option value="VALORANT">VALORANT</option>
+              <option value="Counter-Strike 2">Counter-Strike 2</option>
+              <option value="League of Legends">League of Legends</option>
+              <option value="Dota 2">Dota 2</option>
+              <option value="Rocket League">Rocket League</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="regRank">Rank / TH Level</label>
+            <input type="text" id="regRank" placeholder="Ace Master / TH16" />
+          </div>
+          <div class="field">
+            <label for="regRole">Role</label>
+            <input type="text" id="regRole" placeholder="IGL / Rusher / Entry" />
+          </div>
+        </div>
+        <div style="margin-top:18px;">
+          <button type="submit" class="btn btn-primary btn-block">Join EnterIGC</button>
+        </div>
+        <div class="form-msg" id="registerMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Module Detail Modal -->
+  <div class="modal-backdrop" id="moduleModal" role="dialog" aria-modal="true" aria-labelledby="modModalTitle">
+    <div class="modal modal-wide">
+      <button type="button" class="modal-close" data-close="moduleModal" aria-label="Close">&times;</button>
+      <div id="moduleModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Game Full Guide & Launcher Modal -->
+  <div class="modal-backdrop" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="gameModalTitle">
+    <div class="modal modal-xl">
+      <button type="button" class="modal-close" data-close="gameModal" aria-label="Close">&times;</button>
+      <div id="gameModalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/tracker.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

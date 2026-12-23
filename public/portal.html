@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playtime &amp; Athlete Portal — EnterIGC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/portal.css" />
+  <link rel="stylesheet" href="/css/community.css" />
+</head>
+<body>
+  <div class="india-stripe" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Auth Gate -->
+  <section class="portal-auth-gate hidden" id="authGate">
+    <div class="gate-card">
+      <a href="/" class="brand" style="margin-bottom:20px;">
+        <div class="brand-mark india">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L22 20H16.8L12 10.8L7.2 20H2L12 2Z" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span>EnterIGC</span>
+          <span>INDIAN GAMING PORTAL</span>
+        </div>
+      </a>
+      <h1 style="font-size:26px;margin-bottom:6px;">Sign In Required</h1>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;">
+        Track your time spent across BGMI, Free Fire MAX, Clash of Clans, VALORANT, CS2 — plus drills, modules &amp; scrim RSVPs.
+      </p>
+      <form id="portalLoginForm">
+        <div class="form-grid" style="grid-template-columns:1fr;">
+          <div class="field">
+            <label for="gateEmail">Email</label>
+            <input type="email" id="gateEmail" required placeholder="aarav.sharma@enterigc.in" />
+          </div>
+          <div class="field">
+            <label for="gatePassword">Password</label>
+            <input type="password" id="gatePassword" required placeholder="Password" />
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <button type="submit" class="btn btn-primary btn-block">Enter Portal</button>
+        </div>
+        <div class="form-msg" id="gateMsg"></div>
+      </form>
+      <div class="demo-box">
+        <strong>Demo Credentials</strong>
+        <div class="demo-fill-row">
+          <button type="button" class="btn btn-secondary btn-sm" id="gateBgmiBtn">BGMI: RUDRA_IGL</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="gateStudentBtn">VALO: KAIROS</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="gateCoachBtn">Coach / Admin</button>
+        </div>
+      </div>
+      <div style="margin-top:16px;text-align:center;">
+        <a href="/" class="btn btn-ghost btn-sm">← Back to EnterIGC Hub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authenticated Portal Shell -->
+  <div class="portal-shell hidden" id="portalShell">
+    <aside class="portal-sidebar">
+      <a href="/" class="brand">
+        <div class="brand-mark india">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L22 20H16.8L12 10.8L7.2 20H2L12 2Z" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span>EnterIGC</span>
+          <span>PLAYER PORTAL</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Portal Navigation">
+        <button type="button" class="sidebar-btn active" data-view="overview">
+          <span>▣</span> Overview
+        </button>
+        <button type="button" class="sidebar-btn" data-view="gametime">
+          <span>⏱</span> Game Time Tracker
+        </button>
+        <button type="button" class="sidebar-btn" data-view="curriculum">
+          <span>▤</span> My Curriculum
+        </button>
+        <button type="button" class="sidebar-btn" data-view="drills">
+          <span>⚡</span> Log Drill
+        </button>
+        <button type="button" class="sidebar-btn" data-view="sessions">
+          <span>◷</span> Scrims &amp; RSVP
+        </button>
+        <button type="button" class="sidebar-btn hidden" id="coachNavBtn" data-view="coach">
+          <span>★</span> Coach Console
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="sidebarAvatar">IG</div>
+          <div class="user-meta">
+            <strong id="sidebarName">Athlete</strong>
+            <span id="sidebarRole">student</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <a href="/" class="btn btn-secondary btn-sm" style="flex:1;">Game Hub</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <!-- View: Overview -->
+      <section id="view-overview" class="portal-view">
+        <div class="portal-topbar">
+          <div>
+            <span class="eyebrow">Indian Gaming Telemetry</span>
+            <h1 id="welcomeHeading">Welcome back</h1>
+            <p id="welcomeSub">Track your competitive growth, game playtime, and industry mastery.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn game-launch-btn btn-sm" data-goto="gametime">⏱ Track Game Time</button>
+            <button type="button" class="btn btn-primary btn-sm" data-goto="drills">+ Log Drill</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Performance Index</div>
+            <div class="kpi-value volt" id="kpiScore">--</div>
+            <div class="kpi-sub">6-axis composite rating</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Tracked Playtime</div>
+            <div class="kpi-value cyan" id="kpiTrackedTime">0.0h</div>
+            <div class="kpi-sub" id="kpiTrackedSessions">0 saved sessions</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Modules Complete</div>
+            <div class="kpi-value amber" id="kpiModules">0/0</div>
+            <div class="kpi-sub" id="kpiModulesPct">0% of syllabus</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Training Streak</div>
+            <div class="kpi-value" id="kpiStreak">0d</div>
+            <div class="kpi-sub">Consecutive active days</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="portal-card">
+            <div class="portal-card-head">
+              <h2>Skill Radar</h2>
+              <span class="badge badge-volt">Live MongoDB</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="portalRadarCanvas" width="330" height="275"></canvas>
+            </div>
+            <div class="skill-bars" id="skillBars"></div>
+          </div>
+
+          <div class="portal-card">
+            <div class="portal-card-head">
+              <h2>Weekly Training Volume</h2>
+              <span class="badge badge-cyan">Hours / Day</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="weeklyBarCanvas" width="420" height="210"></canvas>
+            </div>
+            <div style="margin-top:16px;">
+              <h3 style="font-size:15px;margin-bottom:10px;">Recent Drill Logs</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Drill</th>
+                      <th>Skill</th>
+                      <th>Time</th>
+                      <th>Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentDrillsBody">
+                    <tr><td colspan="4" style="color:var(--text-muted);text-align:center;">No drills logged yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Game Time Tracker & Launcher -->
+      <section id="view-gametime" class="portal-view hidden">
+        <div class="portal-topbar">
+          <div>
+            <span class="eyebrow">MongoDB Playtime Analytics</span>
+            <h1>Game Time Tracker &amp; Quick Launch</h1>
+            <p>Launch any mobile or PC title to start the live stopwatch, or manually log completed scrim/practice sessions.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Logged Time</div>
+            <div class="kpi-value volt" id="gtTotalHours">0.0h</div>
+            <div class="kpi-sub">All games &amp; study</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Last 7 Days</div>
+            <div class="kpi-value cyan" id="gtWeekHours">0.0h</div>
+            <div class="kpi-sub">Rolling weekly total</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Most Played Title</div>
+            <div class="kpi-value amber" id="gtTopGame" style="font-size:22px;">--</div>
+            <div class="kpi-sub">Highest hours logged</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Sessions Saved</div>
+            <div class="kpi-value" id="gtSessionCount">0</div>
+            <div class="kpi-sub">Synced to MongoDB</div>
+          </div>
+        </div>
+
+        <div class="charts-grid" style="grid-template-columns:1.15fr 0.85fr;">
+          <div class="portal-card">
+            <div class="portal-card-head">
+              <h2>Time Spent Per Game</h2>
+              <span class="badge badge-volt">Breakdown</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="gameTimeBarCanvas" width="460" height="240"></canvas>
+            </div>
+            <h3 style="font-size:15px;margin:18px 0 10px;">Quick Launch &amp; Start Timer</h3>
+            <div id="portalQuickLaunch" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+          </div>
+
+          <div class="portal-card">
+            <h2 style="font-size:19px;margin-bottom:14px;">Manual Session Log</h2>
+            <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px;">Forgot to start the live timer before your BGMI/FF scrim? Record your exact minutes here.</p>
+            <form id="manualGameTimeForm">
+              <div class="form-grid" style="grid-template-columns:1fr;">
+                <div class="field">
+                  <label for="mtGame">Game *</label>
+                  <select id="mtGame" required></select>
+                </div>
+                <div class="field">
+                  <label for="mtType">Activity Type</label>
+                  <select id="mtType">
+                    <option value="Game Practice">Game Practice</option>
+                    <option value="Scrim Match">Scrim Match</option>
+                    <option value="Tournament">Tournament</option>
+                    <option value="Guide Study">Guide Study</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="mtMinutes">Minutes Played *</label>
+                  <input type="number" id="mtMinutes" min="1" max="1440" value="60" required />
+                </div>
+                <div class="field">
+                  <label for="mtNotes">Session Notes</label>
+                  <input type="text" id="mtNotes" placeholder="e.g. Evening T3 Erangel scrims" />
+                </div>
+              </div>
+              <div style="margin-top:16px;">
+                <button type="submit" class="btn btn-primary btn-block">Save Time To MongoDB</button>
+              </div>
+              <div class="form-msg" id="mtMsg"></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="portal-card">
+          <div class="portal-card-head">
+            <h2>Saved Playtime History</h2>
+            <span class="badge badge-cyan" id="gtLogsBadge">0 logs</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Game</th>
+                  <th>Activity</th>
+                  <th>Duration</th>
+                  <th>Notes</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="gameTimeLogsBody">
+                <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">No tracked sessions yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Curriculum Progress -->
+      <section id="view-curriculum" class="portal-view hidden">
+        <div class="portal-topbar">
+          <div>
+            <span class="eyebrow">Syllabus Tracker</span>
+            <h1>My Program Modules</h1>
+            <p>Mark completed modules to update your cohort progress and skill telemetry in MongoDB.</p>
+          </div>
+        </div>
+        <div class="portal-card overall-progress">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-family:var(--font-display);font-size:18px;">Overall Completion</strong>
+            <span class="mono" style="color:var(--volt);font-weight:700;" id="curriculumPctLabel">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="curriculumProgressFill" style="width:0%;"></div>
+          </div>
+        </div>
+        <div class="checklist-grid" id="portalModulesGrid"></div>
+      </section>
+
+      <!-- View: Log Drill -->
+      <section id="view-drills" class="portal-view hidden">
+        <div class="portal-topbar">
+          <div>
+            <span class="eyebrow">Deliberate Practice</span>
+            <h1>Log Training Drill</h1>
+            <p>Record aim labs, gyro sprays, VOD reviews, comms drills, mental resets, or esports industry case studies.</p>
+          </div>
+        </div>
+        <div class="charts-grid" style="grid-template-columns:0.95fr 1.05fr;">
+          <div class="portal-card">
+            <h2 style="font-size:19px;margin-bottom:16px;">New Drill Entry</h2>
+            <form id="drillForm">
+              <div class="form-grid" style="grid-template-columns:1fr;">
+                <div class="field">
+                  <label for="drillTitle">Drill / Study Title *</label>
+                  <input type="text" id="drillTitle" required placeholder="e.g. 4-Finger Gyro Recoil Drill" />
+                </div>
+                <div class="field">
+                  <label for="drillCategory">Skill Category *</label>
+                  <select id="drillCategory" required>
+                    <option value="Aim">Aim</option>
+                    <option value="Mechanics">Mechanics</option>
+                    <option value="Macro">Macro</option>
+                    <option value="Comms">Comms</option>
+                    <option value="Mental">Mental</option>
+                    <option value="Industry">Industry</option>
+                  </select>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="drillMinutes">Duration (min) *</label>
+                    <input type="number" id="drillMinutes" min="5" max="360" value="45" required />
+                  </div>
+                  <div class="field">
+                    <label for="drillScore">Self / Lab Score (0–100)</label>
+                    <input type="number" id="drillScore" min="0" max="100" value="84" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="drillNotes">Key Takeaway / Coaching Note</label>
+                  <textarea id="drillNotes" placeholder="What improved? What needs focus next session?"></textarea>
+                </div>
+              </div>
+              <div style="margin-top:18px;">
+                <button type="submit" class="btn btn-primary btn-block">Save Drill &amp; Update Radar</button>
+              </div>
+              <div class="form-msg" id="drillMsg"></div>
+            </form>
+          </div>
+          <div class="portal-card">
+            <div class="portal-card-head">
+              <h2>Full Drill History</h2>
+              <span class="badge badge-volt" id="drillCountBadge">0 entries</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Drill</th><th>Skill</th><th>Duration</th><th>Score</th><th>Date</th></tr>
+                </thead>
+                <tbody id="allDrillsBody">
+                  <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">No entries yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Scrims & RSVP -->
+      <section id="view-sessions" class="portal-view hidden">
+        <div class="portal-topbar">
+          <div>
+            <span class="eyebrow">Calendar &amp; Combines</span>
+            <h1>Scrims &amp; Workshops</h1>
+            <p>Reserve or release your squad’s slot for live EnterIGC custom rooms.</p>
+          </div>
+        </div>
+        <div class="sessions-grid" id="portalSessionsGrid"></div>
+      </section>
+
+      <!-- View: Coach / Admin Console -->
+      <section id="view-coach" class="portal-view hidden">
+        <div class="portal-topbar">
+          <div>
+            <span class="eyebrow">Staff Administration</span>
+            <h1>Coach Console</h1>
+            <p>Review admissions applications, publish scrim lobbies, and post community alerts.</p>
+          </div>
+        </div>
+        <div class="portal-card" style="margin-bottom:24px;">
+          <div class="portal-card-head">
+            <h2>Admissions Applications Queue</h2>
+            <span class="badge badge-amber" id="appCountBadge">0 total</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Applicant</th><th>Game / Rank</th><th>Track</th><th>Goals</th><th>Status</th></tr>
+              </thead>
+              <tbody id="coachAppsBody">
+                <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:24px;">Loading applications...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="charts-grid">
+          <div class="portal-card">
+            <h2 style="font-size:19px;margin-bottom:16px;">Schedule New Scrim / Session</h2>
+            <form id="createSessionForm">
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="sessTitle">Session Title *</label>
+                  <input type="text" id="sessTitle" required placeholder="BGMI T3 Evening Lobby" />
+                </div>
+                <div class="field">
+                  <label for="sessCategory">Category *</label>
+                  <select id="sessCategory" required>
+                    <option value="Scrim">Scrim</option>
+                    <option value="VOD Review">VOD Review</option>
+                    <option value="Aim & Mechanics">Aim &amp; Mechanics</option>
+                    <option value="Industry Workshop">Industry Workshop</option>
+                    <option value="Sports Psychology">Sports Psychology</option>
+                    <option value="Combine Trial">Combine Trial</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sessGame">Game</label>
+                  <select id="sessGame">
+                    <option value="BGMI">BGMI</option>
+                    <option value="Free Fire MAX">Free Fire MAX</option>
+                    <option value="Clash of Clans">Clash of Clans</option>
+                    <option value="Call of Duty: Mobile">Call of Duty: Mobile</option>
+                    <option value="Pokemon UNITE">Pokémon UNITE</option>
+                    <option value="VALORANT">VALORANT</option>
+                    <option value="Counter-Strike 2">Counter-Strike 2</option>
+                    <option value="League of Legends">League of Legends</option>
+                    <option value="Dota 2">Dota 2</option>
+                    <option value="Rocket League">Rocket League</option>
+                    <option value="Cross-Title">Cross-Title</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sessDate">Date &amp; Time *</label>
+                  <input type="datetime-local" id="sessDate" required />
+                </div>
+                <div class="field">
+                  <label for="sessCapacity">Capacity</label>
+                  <input type="number" id="sessCapacity" value="64" min="2" max="200" />
+                </div>
+                <div class="field full">
+                  <label for="sessNotes">Room Details / Brief</label>
+                  <textarea id="sessNotes" placeholder="Maps, point system, proof rules..."></textarea>
+                </div>
+              </div>
+              <div style="margin-top:16px;">
+                <button type="submit" class="btn btn-primary btn-block">Publish Session</button>
+              </div>
+              <div class="form-msg" id="sessMsg"></div>
+            </form>
+          </div>
+          <div class="portal-card">
+            <h2 style="font-size:19px;margin-bottom:16px;">Post Community Announcement</h2>
+            <form id="createAnnouncementForm">
+              <div class="form-grid" style="grid-template-columns:1fr;">
+                <div class="field">
+                  <label for="newsTitle">Headline *</label>
+                  <input type="text" id="newsTitle" required placeholder="BGIS Qualifier Registration Alert" />
+                </div>
+                <div class="field">
+                  <label for="newsTag">Tag</label>
+                  <select id="newsTag">
+                    <option value="Cohort">Cohort</option>
+                    <option value="Tournament">Tournament</option>
+                    <option value="Industry">Industry</option>
+                    <option value="Roster">Roster</option>
+                    <option value="Lab Update">Lab Update</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="newsExcerpt">Message *</label>
+                  <textarea id="newsExcerpt" required placeholder="Key details for Indian players &amp; squads..."></textarea>
+                </div>
+              </div>
+              <div style="margin-top:16px;">
+                <button type="submit" class="btn btn-secondary btn-block">Publish Announcement</button>
+              </div>
+              <div class="form-msg" id="newsMsg"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/tracker.js"></script>
+  <script src="/js/portal.js"></script>
+</body>
+</html>
